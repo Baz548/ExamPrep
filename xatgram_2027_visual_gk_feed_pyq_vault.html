@@ -1042,13 +1042,188 @@
     }
     #toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
-    @media (max-width: 600px) {
-      .header-row1 { padding: 8px 10px; }
-      .seg-btn { padding: 4px 7px; font-size: 10px; }
-      .theme-btn span { display: none; }
-      .reel-slide { padding-top: 158px; }
-      #feed-view { padding-top: 162px; }
-      #quiz-view, #pyq-view { padding-top: 96px; }
+    /* =========================================================================
+       7. MOBILE LAYOUT OPTIMIZATION (<= 768px)
+       ========================================================================= */
+    @media (max-width: 768px) {
+      /* Completely remove Prev/Next Topic bar on mobile — swipe chips instead */
+      .header-row3 {
+        display: none !important;
+      }
+
+      /* Compact floating header */
+      .floating-header {
+        top: 6px;
+        width: calc(100vw - 12px);
+        border-radius: 14px;
+      }
+      .header-row1 {
+        padding: 8px 10px 6px;
+        gap: 6px;
+      }
+      .brand-title { font-size: 14px; }
+      .context-pill { font-size: 9.5px; padding: 2px 6px; }
+
+      /* Full-width equal-flex 4-tab switcher on Row 2 of mobile header */
+      .seg-4way {
+        order: 3;
+        width: 100%;
+        justify-content: space-between;
+        padding: 3px;
+      }
+      .seg-btn {
+        flex: 1;
+        text-align: center;
+        padding: 6px 4px;
+        min-height: 32px;
+        font-size: 11px;
+      }
+
+      .theme-btn { padding: 5px 8px; }
+      .theme-btn #themeLabel { display: none; }
+
+      /* Swipeable horizontal topic chips */
+      .header-row2 {
+        padding: 2px 10px 8px;
+        gap: 6px;
+        -webkit-overflow-scrolling: touch;
+      }
+      .topic-chip {
+        padding: 5px 11px;
+        font-size: 11.5px;
+      }
+
+      /* Floating search drawer offset */
+      .floating-drawer {
+        top: 132px;
+        width: calc(100vw - 12px);
+      }
+
+      /* Reels: full-width card + horizontal bottom action bar (no side-rail squeeze) */
+      .reel-slide {
+        padding: 134px 8px 10px;
+      }
+      .reel-wrap {
+        flex-direction: column;
+        gap: 0;
+        max-width: 100%;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        overflow: hidden;
+        box-shadow: var(--card-shadow);
+      }
+      .reel-card {
+        border: none;
+        border-radius: 0;
+        box-shadow: none;
+        background: transparent;
+      }
+      .reel-card .visual-frame {
+        flex: 0 0 auto;
+        height: clamp(160px, 26dvh, 215px);
+        min-height: 155px;
+      }
+      .action-rail {
+        flex-direction: row;
+        width: 100%;
+        justify-content: space-around;
+        padding: 7px 10px;
+        gap: 8px;
+        border-top: 1px solid var(--border);
+        background: var(--surface-2);
+      }
+      .rail-btn {
+        flex-direction: row;
+        gap: 6px;
+        padding: 4px 10px;
+        min-height: 38px;
+      }
+      .rail-circle {
+        width: 30px;
+        height: 30px;
+      }
+      .rail-label {
+        font-size: 11.5px;
+        color: var(--text-2);
+      }
+
+      /* Readable, digestible typography on mobile */
+      .photo-headline,
+      .card-h2 {
+        font-size: clamp(1.06rem, 4.2vw, 1.28rem);
+        line-height: 1.28;
+      }
+      .card-body {
+        padding: 12px 13px 12px;
+        gap: 10px;
+      }
+      .bullet-list {
+        gap: 8px;
+      }
+      .bullet-list li {
+        font-size: 14.5px;
+        line-height: 1.56;
+        padding-left: 14px;
+      }
+      .xat-angle-box {
+        font-size: 13.5px;
+        line-height: 1.48;
+        padding: 10px 12px;
+      }
+      .xat-angle-label { font-size: 10px; margin-bottom: 3px; }
+      .card-footer { font-size: 12px; padding-top: 9px; }
+
+      /* Infographics legibility on mobile */
+      .infographic-box { padding: 36px 12px 10px; }
+      .ig-row { font-size: 12px; padding: 6px 8px; }
+      .ig-bar-head { font-size: 12px; }
+
+      /* Feed, Quiz & PYQ top offsets (smaller on Quiz & PYQ since topic chips are hidden) */
+      #feed-view {
+        padding: 138px 8px 56px;
+      }
+      .feed-card .visual-frame {
+        aspect-ratio: 16 / 10;
+      }
+      #quiz-view,
+      #pyq-view {
+        padding: 100px 8px 56px;
+      }
+
+      /* Mobile Quiz & PYQ ergonomics */
+      .quiz-panel,
+      .pyq-card {
+        padding: 14px 13px;
+        border-radius: 15px;
+      }
+      .quiz-h1 { font-size: 18px; }
+      .q-stem {
+        font-size: 16px;
+        line-height: 1.5;
+      }
+      .topic-select-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 7px;
+      }
+      .topic-select-btn {
+        justify-content: space-between;
+        padding: 9px 10px;
+        font-size: 12px;
+      }
+      .opt-list { gap: 9px; }
+      .opt-btn {
+        padding: 13px 12px;
+        font-size: 14px;
+        line-height: 1.45;
+      }
+      .explain-box {
+        font-size: 13.5px;
+        line-height: 1.55;
+      }
+      .match-table { font-size: 12.5px; }
+      .kbd-hint { display: none; }
     }
   </style>
 </head>
@@ -3278,9 +3453,9 @@
     document.getElementById("quizRunnerArea").addEventListener("click", (e) => {
       const opt = e.target.closest("[data-quiz-opt]");
       if (opt && !opt.disabled) return answerQuizOption(Number(opt.dataset.quizOpt));
-      if (e.target.closest("#btnQuizPrev")) { state.quizIdx--; return renderQuizRunner(); }
-      if (e.target.closest("#btnQuizNext")) { state.quizIdx++; return renderQuizRunner(); }
-      if (e.target.closest("#btnQuizFinish")) { state.quizFinished = true; return renderQuizRunner(); }
+      if (e.target.closest("#btnQuizPrev")) { state.quizIdx--; renderQuizRunner(); window.scrollTo({ top: 0, behavior: "smooth" }); return; }
+      if (e.target.closest("#btnQuizNext")) { state.quizIdx++; renderQuizRunner(); window.scrollTo({ top: 0, behavior: "smooth" }); return; }
+      if (e.target.closest("#btnQuizFinish")) { state.quizFinished = true; renderQuizRunner(); window.scrollTo({ top: 0, behavior: "smooth" }); return; }
       if (e.target.closest("#btnRetryWrong")) {
         const wrong = state.quizQuestions.filter((q) => state.quizAnswers[q.id] !== q.ans);
         return startQuiz(wrong);
