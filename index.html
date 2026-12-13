@@ -1,17 +1,70 @@
-<section>
+<style>
+    .resource-section {
+        max-width: 900px;
+        margin: 30px auto;
+        padding: 20px;
+    }
+
+    .resource-section h2 {
+        margin-bottom: 20px;
+    }
+
+    .resource-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+        gap: 14px;
+        padding: 0;
+        list-style: none;
+    }
+
+    .resource-button {
+        display: block;
+        padding: 14px 18px;
+        text-align: center;
+        text-decoration: none;
+        font-weight: 600;
+        color: white;
+        background: #2563eb;
+        border-radius: 8px;
+        transition: background 0.2s ease, transform 0.2s ease;
+    }
+
+    .resource-button:hover {
+        background: #1d4ed8;
+        transform: translateY(-2px);
+    }
+</style>
+
+<section class="resource-section">
     <h2>Exam Preparation Resources</h2>
-
-    <ul>
-        <li>
-            <a href="xatgram_2027_visual_gk_feed_pyq_vault.html">
-                XAT GK
-            </a>
-        </li>
-
-        <li>
-            <a href="XAT_Interactive_Question_Bank_2025_2026.html">
-                XAT PYQs
-            </a>
-        </li>
-    </ul>
+    <ul class="resource-grid" id="resource-list"></ul>
 </section>
+
+<script>
+    // Add new resources here
+    const examResources = [
+        {
+            title: "XAT GK",
+            path: "xatgram_2027_visual_gk_feed_pyq_vault.html"
+        },
+        {
+            title: "XAT PYQs",
+            path: "XAT_Interactive_Question_Bank_2025_2026.html"
+        }
+    ];
+
+    // Generate resource buttons
+    const resourceList = document.getElementById("resource-list");
+
+    examResources.forEach(resource => {
+        const listItem = document.createElement("li");
+        const link = document.createElement("a");
+
+        link.href = resource.path;
+        link.textContent = resource.title;
+        link.className = "resource-button";
+
+        listItem.appendChild(link);
+        resourceList.appendChild(listItem);
+    });
+</script>
